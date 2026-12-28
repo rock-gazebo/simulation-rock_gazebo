@@ -60,12 +60,14 @@ module RockGazebo
 
                 if path.size == 1
                     name = path.first
-                    %w[world world.erb sdf sdf.erb].each do |ext|
-                        full_path = Roby.app.find_file(
-                            "scenes", name, "#{name}.#{ext}",
-                            all: false, order: :specific_first
-                        )
-                        return full_path if full_path
+                    dirs = Roby.app.find_dirs(
+                        "scenes", name, all: true, order: :specific_first
+                    )
+                    dirs.each do |dir|
+                        %w[world world.erb sdf sdf.erb].each do |ext|
+                            full_path = File.join(dir, "#{name}.#{ext}")
+                            return full_path if File.file?(full_path)
+                        end
                     end
                 end
 
